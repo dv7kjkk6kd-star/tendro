@@ -1,6 +1,6 @@
 (function(){
   /* ZMĚŇTE na svůj kontaktní e-mail */
-  var CONTACT="[váš e-mail]";
+  var CONTACT="pilot@tendro.example"; /* shortcut: smyšlená adresa (doména .example nikam nedoručí), nahradit skutečnou před spuštěním pilotu */
   document.getElementById("contactTxt").textContent=CONTACT;
   document.getElementById("contactFoot").textContent=CONTACT;
 
