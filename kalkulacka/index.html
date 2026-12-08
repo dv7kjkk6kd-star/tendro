@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spočítejte si návratnost · Tendro</title>
+<meta name="description" content="Kolik času a peněz vám Tendro ušetří za rok. Orientační výpočet.">
+<meta name="theme-color" content="#fff7ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spočítejte si návratnost · Tendro">
+<meta property="og:description" content="Kolik času a peněz vám Tendro ušetří za rok. Orientační výpočet.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/tendro/kalkulacka/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/tendro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 110 110"><rect x="8" y="8" width="94" height="94" rx="28"/><path d="M33 57l15 15 30-33"/></svg>
+  <b>Tendro</b><span>čtu dokumentaci…</span>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="../" aria-label="Tendro, úvodní stránka"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+    <nav id="nav" aria-label="Stránky"><a href="../jak-to-funguje/">Jak to funguje</a><a href="../ukazka/">Ukázka</a><a href="../kalkulacka/" aria-current="page">Kalkulačka</a><a href="../cenik/">Ceník a pilot</a><span class="pill" aria-hidden="true"></span></nav>
+    <a class="btn primary mag" href="../cenik/#pilot">Pilot zdarma</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div></div>
+</header>
+<main>
+<section class="s-cream first">
+  <div class="blob" data-speed=".12" style="width:440px;height:440px;background:#ffb79b;left:-160px;top:200px"></div>
+  <div class="blob" data-speed="-.08" style="width:380px;height:380px;background:#b7c8ff;right:-120px;bottom:60px"></div>
+  <div class="wrap">
+    <p class="caption reveal">Jedna vyhraná zakázka <span class="k">zaplatí roky</span> <span class="mark">předplatného.</span></p>
+    <div class="ptitle" style="--c:var(--coral)">
+      <h1 class="split" data-auto><span class="n">03.</span> Kalkulačka</h1>
+      <div class="sub">čas · marže · návratnost</div>
+      <div class="bar"></div>
+      <p class="lead reveal">Posuňte jezdce podle své firmy. Výsledek je orientační odhad, ne záruka.</p>
+    </div>
+    <div class="calc" style="margin-top:50px">
+      <div class="panel reveal">
+        <div class="field"><span id="presetLbl">Začněte typem firmy</span>
+          <div class="seg" role="group" aria-labelledby="presetLbl" id="presets">
+            <button type="button" data-p="2500000,10,24,700,10" aria-pressed="true">🏗️ Stavební firma</button>
+            <button type="button" data-p="800000,6,16,1000,20" aria-pressed="false">💻 IT studio</button>
+            <button type="button" data-p="1500000,8,12,450,8" aria-pressed="false">🧽 Úklidová firma</button>
+          </div>
+        </div>
+        <div class="rng"><label for="rVal">Průměrná hodnota zakázky <output id="oVal"></output></label><input type="range" id="rVal" min="300000" max="20000000" step="100000" value="2500000"></div>
+        <div class="rng"><label for="rBids">Kolik nabídek ročně podáte <output id="oBids"></output></label><input type="range" id="rBids" min="1" max="60" step="1" value="10"></div>
+        <div class="rng"><label for="rHours">Hodin práce na jedné nabídce <output id="oHours"></output></label><input type="range" id="rHours" min="4" max="80" step="2" value="24"></div>
+        <div class="rng"><label for="rRate">Cena hodiny vašeho člověka <output id="oRate"></output></label><input type="range" id="rRate" min="300" max="2000" step="50" value="700"></div>
+        <div class="rng"><label for="rMargin">Vaše marže na zakázce <output id="oMargin"></output></label><input type="range" id="rMargin" min="3" max="30" step="1" value="10"></div>
+        <p class="assume">Předpoklady: Tendro ušetří 40 % hodin na každé nabídce a pomůže vám podat o 3 nabídky ročně víc. Z nich vyhrajete jednu ze šesti. Tyto předpoklady jsou náš odhad, ne naměřená data. Počítáme s tarifem Profi 2 990 Kč měsíčně bez DPH.</p>
+      </div>
+      <div class="result reveal" aria-live="polite">
+        <span class="label">Čistý přínos za rok po odečtení předplatného Profi</span>
+        <div class="g num" id="roiBig">–</div>
+        <div class="tiles">
+          <div><small>Ušetřený čas</small><b class="num" id="roiTime">–</b></div>
+          <div><small>Marže z navíc vyhraných</small><b class="num" id="roiWin">–</b></div>
+          <div><small>Předplatné Profi za rok</small><b class="num" id="roiCost">–</b></div>
+          <div><small>Vrátí se za</small><b class="num" id="roiBreak">–</b></div>
+        </div>
+        <div class="fig" id="chart" role="img" aria-label="Graf: kumulovaný přínos a náklady za 12 měsíců"></div>
+        <div class="lgd"><span><i style="background:var(--lime)"></i>přínos (kumulativně)</span><span><i style="background:var(--coral)"></i>předplatné (kumulativně)</span><span>najeďte myší na graf</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../cenik/" data-key="next"><small>Další: 04 / 04</small><b>Ceník a pilot</b><p>Tři tarify a pilot pro prvních 20 firem.</p><span class="arrow" aria-hidden="true">→</span></a>
+  <div class="pager"><a href="../ukazka/" data-key="prev" aria-label="Předchozí stránka: Ukázka">←</a><span><b>03</b> / 04</span><a href="../cenik/" aria-label="Další stránka: Ceník a pilot">→</a><a class="home" href="../">Úvod</a></div>
+</div></section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+        <p style="margin-top:12px">AI nabídkové oddělení pro malé a střední firmy. Provozovatel: údaje doplníme před spuštěním pilotu. Kontakt: <span class="mono contact"></span> (smyšlená adresa, zatím nefunguje).</p>
+        <p>Tendro není poskytovatelem právních služeb a nepodává nabídky jménem klienta. Za nabídku odpovídá firma.</p>
+      </div>
+      <div>
+        <h4>Zdroje a poznámky</h4>
+        <ol>
+          <li>Ministerstvo pro místní rozvoj: <a href="https://portal-vz.cz" target="_blank" rel="noopener">Výroční zpráva o stavu veřejných zakázek v ČR za rok 2025</a> (1 109 mld. Kč, 15 674 zadaných zakázek).</li>
+          <li>Zákon č. 134/2016 Sb., o zadávání veřejných zakázek (<a href="https://www.zakonyprolidi.cz/cs/2016-134" target="_blank" rel="noopener">zákony pro lidi</a>).</li>
+          <li>Všechny zakázky, firmy, skóre a ceny v ukázkách na tomto webu jsou smyšlené.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">tendro</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

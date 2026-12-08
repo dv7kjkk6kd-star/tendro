@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceník a pilotní program · Tendro</title>
+<meta name="description" content="Hlídač 990 Kč, Profi 2 990 Kč, Tým 7 990 Kč měsíčně bez DPH. Prvních 20 firem 14 dní zdarma.">
+<meta name="theme-color" content="#fff7ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ceník a pilotní program · Tendro">
+<meta property="og:description" content="Hlídač 990 Kč, Profi 2 990 Kč, Tým 7 990 Kč měsíčně bez DPH. Prvních 20 firem 14 dní zdarma.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/tendro/cenik/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/tendro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 110 110"><rect x="8" y="8" width="94" height="94" rx="28"/><path d="M33 57l15 15 30-33"/></svg>
+  <b>Tendro</b><span>čtu dokumentaci…</span>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="../" aria-label="Tendro, úvodní stránka"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+    <nav id="nav" aria-label="Stránky"><a href="../jak-to-funguje/">Jak to funguje</a><a href="../ukazka/">Ukázka</a><a href="../kalkulacka/">Kalkulačka</a><a href="../cenik/" aria-current="page">Ceník a pilot</a><span class="pill" aria-hidden="true"></span></nav>
+    <a class="btn primary mag" href="../cenik/#pilot">Pilot zdarma</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div></div>
+</header>
+<main>
+<section class="s-cream first">
+  <div class="wrap">
+    <p class="caption reveal">Bez úvazku. Zrušit můžete <span class="k">kdykoli</span> k <span class="mark">poslednímu dni měsíce.</span></p>
+    <div class="ptitle" style="--c:var(--violet)">
+      <h1 class="split" data-auto><span class="n">04.</span> Ceník a pilot</h1>
+      <div class="sub">hlídač · profi · tým</div>
+      <div class="bar"></div>
+      <p class="lead reveal">Ceny jsou bez DPH. Ročně platíte 10 měsíců a 2 máte zdarma.</p>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:40px">
+      <div class="seg reveal" role="group" aria-label="Fakturace" id="billing">
+        <button type="button" data-y="0" aria-pressed="true">Měsíčně</button>
+        <button type="button" data-y="1" aria-pressed="false">Ročně · 2 měsíce zdarma</button>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Hlídač</h3>
+        <div class="p num" data-m="990">990 Kč<small> / měsíc</small></div>
+        <p style="color:var(--muted)">Pro firmy, které chtějí vědět, co se vypisuje.</p>
+        <ul><li>Ranní výběr podle profilu firmy</li><li>Skóre shody a důvod u každé zakázky</li><li>Hlídání lhůt</li><li>1 uživatel</li></ul>
+        <a class="btn ghost fill" href="#pilot" data-plan="Hlídač">Začít s Hlídačem</a>
+      </div>
+      <div class="plan top reveal">
+        <button type="button" class="sticker" id="sticker" aria-label="Pilot: sleva 30 % na první rok. Kliknutím odlepíte nálepku."><span class="face"><span><b>−30 %</b>pilot</span></span><span class="peel"></span></button>
+        <span class="badge">NEJČASTĚJŠÍ VOLBA</span>
+        <h3>Profi</h3>
+        <div class="p num" data-m="2990">2 990 Kč<small> / měsíc</small></div>
+        <p style="color:var(--muted)">Pro firmy, které podávají aspoň jednu nabídku měsíčně.</p>
+        <ul><li>Vše z Hlídače</li><li>10 rozborů zakázek měsíčně</li><li>Cenová data: kdo vyhrál a za kolik</li><li>Checklist dokladů do nabídky</li><li>2 uživatelé</li></ul>
+        <a class="btn lime" href="#pilot" data-plan="Profi">Vyzkoušet Profi zdarma</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Tým</h3>
+        <div class="p num" data-m="7990">7 990 Kč<small> / měsíc</small></div>
+        <p style="color:var(--muted)">Pro firmy, kde je tendr každý týden.</p>
+        <ul><li>Vše z Profi</li><li>Neomezené rozbory</li><li>Koncept průvodního dopisu a čestných prohlášení</li><li>Kontrola úplnosti před podáním</li><li>Až 5 uživatelů</li></ul>
+        <a class="btn ghost fill" href="#pilot" data-plan="Tým">Domluvit Tým</a>
+      </div>
+    </div>
+    <div class="extra reveal">
+      <span class="emo" aria-hidden="true">🤝</span>
+      <div><b>Nabídka s dohledem</b><p>Na první tendr nechcete být sami? Podklady připravíme s AI a člověk je před podáním zkontroluje. Nabídku podáváte vy.</p></div>
+      <span class="p num">9 900 Kč<small style="font:500 14px var(--body)"> jednorázově</small></span>
+    </div>
+  </div>
+</section>
+
+<section class="s-lime" id="pilot" aria-labelledby="pilot-h">
+  <div class="wrap">
+    <div class="pilot">
+      <div>
+        <span class="eyebrow" style="color:var(--navy)"><i></i>Pilotní program</span>
+        <h2 id="pilot-h" class="split" style="font-size:clamp(40px,5.4vw,72px);margin-top:14px">Prvních 20 firem: <span class="acc" style="color:var(--blue)">14 dní zdarma</span></h2>
+        <p class="reveal" style="font-size:18px;margin-top:16px">A sleva 30 % na první rok předplatného.</p>
+        <ul>
+          <li class="reveal"><span>1</span>Do dvou pracovních dnů vám pošleme rozbor tří aktuálních zakázek ve vašem oboru.</li>
+          <li class="reveal"><span>2</span>Zakládá se jen profil firmy. Platební kartu nechceme.</li>
+          <li class="reveal"><span>3</span>Na oplátku chceme 15 minut zpětné vazby po telefonu.</li>
+        </ul>
+      </div>
+      <form class="form reveal" id="form" novalidate>
+        <div id="formFields" style="display:grid;gap:14px">
+          <div class="two">
+            <div class="field"><label for="fName">Jméno a příjmení</label><input type="text" id="fName" autocomplete="name" required></div>
+            <div class="field"><label for="fFirm">Firma</label><input type="text" id="fFirm" autocomplete="organization" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="fIco">IČO (nepovinné)</label><input type="text" id="fIco" inputmode="numeric" maxlength="8" placeholder="8 číslic"></div>
+            <div class="field"><label for="fMail">E-mail</label><input type="email" id="fMail" autocomplete="email" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="fObor">Obor</label><select id="fObor"><option>Stavby a rekonstrukce</option><option>IT a software</option><option>Úklid a údržba</option><option>Zeleň a komunální služby</option><option>Jiný obor</option></select></div>
+            <div class="field"><label for="fPlan">Tarif</label><select id="fPlan"><option>Hlídač</option><option selected>Profi</option><option>Tým</option><option>Zatím nevím</option></select></div>
+          </div>
+          <div class="field"><label for="fNote">Na jaké zakázky cílíte? (nepovinné)</label><textarea id="fNote" rows="3" placeholder="Např. rekonstrukce škol ve Středočeském kraji do 10 mil. Kč"></textarea></div>
+          <label class="consent"><input type="checkbox" id="fOk"><span>Souhlasím se zpracováním údajů pro účely pilotního programu. Údaje nesdílíme s nikým dalším.</span></label>
+          <div class="err" id="fErr" role="alert"></div>
+          <button class="btn primary" type="submit">Připravit přihlášku do pilotu</button>
+          <p class="assume">Formulář zatím nic neodesílá. Připraví zprávu, kterou si zkopírujete nebo otevřete v e-mailu.</p>
+        </div>
+        <div class="done" id="done" hidden>
+          <h3>Skoro hotovo 🎉</h3>
+          <p>Pošlete nám prosím tuto zprávu na <strong class="mono contact"></strong>. Adresa je zatím smyšlená, pilot ještě nespouštíme.</p>
+          <pre id="msg"></pre>
+          <div class="row">
+            <button class="btn primary" type="button" id="copyMsg">Zkopírovat zprávu</button>
+            <a class="btn ghost" id="mailLink" href="mailto:pilot@tendro.example">Otevřít v e-mailu</a>
+            <button class="btn ghost" type="button" id="editMsg">Upravit údaje</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="s-navy dark" aria-labelledby="faq2-h">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Otázky k ceně</span><h2 id="faq2-h" class="split">Platby <span class="acc">bez překvapení</span></h2></div>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Jak zruším předplatné?</summary><p>Jedním e-mailem nebo v nastavení účtu, kdykoli k poslednímu dni měsíce. U ročního předplatného vrátíme poměrnou část.</p></details>
+      <details class="reveal"><summary>Jsou ceny s DPH?</summary><p>Ne, všechny ceny jsou uvedené bez DPH.</p></details>
+      <details class="reveal"><summary>Co když v pilotu zjistím, že se mi to nehodí?</summary><p>Nic neplatíte. Pilot je 14 dní zdarma a platební kartu nechceme. Jen nám řeknete proč, ať to můžeme zlepšit.</p></details>
+      <details class="reveal"><summary>Můžu tarif změnit?</summary><p>Ano, kdykoli. Vyšší tarif platí hned, nižší od dalšího měsíce.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../" data-key="next"><small>Konec prohlídky</small><b>Zpět na úvod</b><p>Projděte si Tendro znovu, nebo pošlete odkaz kolegovi, který chystá nabídky.</p><span class="arrow" aria-hidden="true">↺</span></a>
+  <div class="pager"><a href="../kalkulacka/" data-key="prev" aria-label="Předchozí stránka: Kalkulačka">←</a><span><b>04</b> / 04</span><a href="../" aria-label="Zpět na úvod">↺</a><a class="home" href="../">Úvod</a></div>
+</div></section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+        <p style="margin-top:12px">AI nabídkové oddělení pro malé a střední firmy. Provozovatel: údaje doplníme před spuštěním pilotu. Kontakt: <span class="mono contact"></span> (smyšlená adresa, zatím nefunguje).</p>
+        <p>Tendro není poskytovatelem právních služeb a nepodává nabídky jménem klienta. Za nabídku odpovídá firma.</p>
+      </div>
+      <div>
+        <h4>Zdroje a poznámky</h4>
+        <ol>
+          <li>Ministerstvo pro místní rozvoj: <a href="https://portal-vz.cz" target="_blank" rel="noopener">Výroční zpráva o stavu veřejných zakázek v ČR za rok 2025</a> (1 109 mld. Kč, 15 674 zadaných zakázek).</li>
+          <li>Zákon č. 134/2016 Sb., o zadávání veřejných zakázek (<a href="https://www.zakonyprolidi.cz/cs/2016-134" target="_blank" rel="noopener">zákony pro lidi</a>).</li>
+          <li>Všechny zakázky, firmy, skóre a ceny v ukázkách na tomto webu jsou smyšlené.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">tendro</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

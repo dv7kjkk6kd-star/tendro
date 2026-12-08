@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukázka ranního výběru · Tendro</title>
+<meta name="description" content="Vyzkoušejte si ranní výběr zakázek. Data v ukázce jsou smyšlená.">
+<meta name="theme-color" content="#fff7ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ukázka ranního výběru · Tendro">
+<meta property="og:description" content="Vyzkoušejte si ranní výběr zakázek. Data v ukázce jsou smyšlená.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/tendro/ukazka/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/tendro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 110 110"><rect x="8" y="8" width="94" height="94" rx="28"/><path d="M33 57l15 15 30-33"/></svg>
+  <b>Tendro</b><span>čtu dokumentaci…</span>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="../" aria-label="Tendro, úvodní stránka"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+    <nav id="nav" aria-label="Stránky"><a href="../jak-to-funguje/">Jak to funguje</a><a href="../ukazka/" aria-current="page">Ukázka</a><a href="../kalkulacka/">Kalkulačka</a><a href="../cenik/">Ceník a pilot</a><span class="pill" aria-hidden="true"></span></nav>
+    <a class="btn primary mag" href="../cenik/#pilot">Pilot zdarma</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div></div>
+</header>
+<main>
+<section class="s-cream first">
+  <div class="blob" data-speed=".1" style="width:420px;height:420px;background:var(--lime);right:-140px;top:120px"></div>
+  <div class="wrap">
+    <p class="caption reveal">Ráno otevřete e-mail a <span class="k">za minutu víte,</span> do které zakázky <span class="mark">jít.</span></p>
+    <div class="ptitle" style="--c:#7aa000">
+      <h1 class="split" data-auto><span class="n">02.</span> Ukázka</h1>
+      <div class="sub">obor · shoda · verdikt</div>
+      <div class="bar"></div>
+      <p class="lead reveal">Vyberte obor a klikněte na zakázku. Všechny zakázky, zadavatelé a ceny v ukázce jsou smyšlené. Po registraci uvidíte skutečné zakázky.</p>
+    </div>
+    <div class="win light reveal" style="margin-top:50px;position:relative;z-index:1" id="obory">
+      <div class="win-bar"><i></i><i></i><i></i><span class="t">tendro.cz/rano · smyšlená data</span></div>
+      <div class="app">
+        <div class="app-bar">
+          <div class="field"><span id="oborLbl">Obor</span><div class="seg" role="group" aria-labelledby="oborLbl" id="seg"></div></div>
+          <div class="field" style="min-width:220px"><label for="kraj">Kraj</label>
+            <select id="kraj"><option>Hlavní město Praha</option><option selected>Středočeský</option><option>Jihomoravský</option><option>Moravskoslezský</option><option>Plzeňský</option><option>Olomoucký</option></select></div>
+        </div>
+        <div class="app-body">
+          <div class="list" id="list" role="listbox" aria-label="Zakázky pro vás"></div>
+          <div class="detail" id="detail" aria-live="polite"></div>
+        </div>
+        <p class="disclaim">Tendro je pomocník, ne právník. Každé tvrzení odkazuje na stranu dokumentace, abyste si ho mohli ověřit. Za podanou nabídku odpovídá firma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-blue dark" aria-labelledby="radar-h">
+  <div class="wrap">
+    <div class="radar-wrap">
+      <div class="win radar reveal">
+        <div class="win-bar"><i></i><i></i><i></i><span class="t">tendro — radar nových zakázek</span></div>
+        <div class="term">
+          <div class="hk">
+            <div><small>nové dnes</small><b data-count="47" style="color:#ffd166">0</b></div>
+            <div><small>sedí vašemu profilu</small><b data-count="3" style="color:#3ddc84">0</b></div>
+            <div><small>průměrná shoda</small><b data-count="71" data-suf=" %" style="color:#57f0ff">0</b></div>
+          </div>
+          <div class="feed" id="feed" aria-label="Nové zakázky, smyšlená data"></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow"><i></i>Radar · smyšlená data</span>
+        <h2 id="radar-h" class="split" style="font-size:clamp(40px,5vw,70px);margin-top:14px">Hlídá za vás <span class="acc">celý trh.</span></h2>
+        <p class="reveal" style="color:var(--muted);font-size:18px;margin-top:18px">Nové zakázky naskakují průběžně. Tendro u každé spočítá shodu s profilem vaší firmy. Do ranního e-mailu pustí jen ty, které mají smysl.</p>
+        <p class="reveal" style="margin-top:14px"><span class="fake">✦ čísla a zakázky v radaru jsou smyšlené</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-white" aria-labelledby="koho-h">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Pro koho</span><h2 id="koho-h" class="split">Firmy, které práci umí, ale <span class="acc">papíry je zdržují</span></h2></div>
+      <p class="reveal">Začínáme čtyřmi obory, kde malé firmy soutěží nejčastěji. Kliknutím přepnete ukázku nahoře.</p>
+    </div>
+    <div class="bento">
+      <button type="button" class="card half c-coral tilt reveal" data-obor="Stavby" style="border:0;text-align:left;cursor:pointer"><div class="emo" aria-hidden="true">🏗️</div><h3>Stavby a rekonstrukce</h3><p>Školy, chodníky, tělocvičny, zateplení obecních budov. CPV 45000000.</p></button>
+      <button type="button" class="card half c-violet tilt reveal" data-obor="IT" style="border:0;text-align:left;cursor:pointer"><div class="emo" aria-hidden="true">💻</div><h3>IT a software</h3><p>Weby obcí, správa sítí, licence, kybernetická bezpečnost. CPV 72000000.</p></button>
+      <button type="button" class="card half c-mint tilt reveal" data-obor="Úklid" style="border:0;text-align:left;cursor:pointer"><div class="emo" aria-hidden="true">🧽</div><h3>Úklid a údržba</h3><p>Úklid úřadů, škol a nemocnic, správa budov. CPV 90910000.</p></button>
+      <button type="button" class="card half c-lime tilt reveal" data-obor="Zeleň" style="border:0;text-align:left;cursor:pointer"><div class="emo" aria-hidden="true">🌳</div><h3>Zeleň a komunální služby</h3><p>Sečení, kácení, výsadby, zimní údržba. CPV 77310000.</p></button>
+    </div>
+  </div>
+</section>
+</main>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../kalkulacka/" data-key="next"><small>Další: 03 / 04</small><b>Kalkulačka</b><p>Spočítejte si, za kolik měsíců se předplatné vrátí.</p><span class="arrow" aria-hidden="true">→</span></a>
+  <div class="pager"><a href="../jak-to-funguje/" data-key="prev" aria-label="Předchozí stránka: Jak to funguje">←</a><span><b>02</b> / 04</span><a href="../kalkulacka/" aria-label="Další stránka: Kalkulačka">→</a><a class="home" href="../">Úvod</a></div>
+</div></section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+        <p style="margin-top:12px">AI nabídkové oddělení pro malé a střední firmy. Provozovatel: údaje doplníme před spuštěním pilotu. Kontakt: <span class="mono contact"></span> (smyšlená adresa, zatím nefunguje).</p>
+        <p>Tendro není poskytovatelem právních služeb a nepodává nabídky jménem klienta. Za nabídku odpovídá firma.</p>
+      </div>
+      <div>
+        <h4>Zdroje a poznámky</h4>
+        <ol>
+          <li>Ministerstvo pro místní rozvoj: <a href="https://portal-vz.cz" target="_blank" rel="noopener">Výroční zpráva o stavu veřejných zakázek v ČR za rok 2025</a> (1 109 mld. Kč, 15 674 zadaných zakázek).</li>
+          <li>Zákon č. 134/2016 Sb., o zadávání veřejných zakázek (<a href="https://www.zakonyprolidi.cz/cs/2016-134" target="_blank" rel="noopener">zákony pro lidi</a>).</li>
+          <li>Všechny zakázky, firmy, skóre a ceny v ukázkách na tomto webu jsou smyšlené.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">tendro</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

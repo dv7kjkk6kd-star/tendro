@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak to funguje · Tendro</title>
+<meta name="description" content="Profil firmy, ranní výběr zakázek a rozbor dokumentace bod po bodu s odkazem na stranu.">
+<meta name="theme-color" content="#fff7ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jak to funguje · Tendro">
+<meta property="og:description" content="Profil firmy, ranní výběr zakázek a rozbor dokumentace bod po bodu s odkazem na stranu.">
+<meta property="og:url" content="https://dv7kjkk6kd-star.github.io/tendro/jak-to-funguje/">
+<meta property="og:image" content="https://dv7kjkk6kd-star.github.io/tendro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(!sessionStorage.getItem('introSeen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=gambetta@500i&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 110 110"><rect x="8" y="8" width="94" height="94" rx="28"/><path d="M33 57l15 15 30-33"/></svg>
+  <b>Tendro</b><span>čtu dokumentaci…</span>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap"><div class="bar">
+    <a class="logo" href="../" aria-label="Tendro, úvodní stránka"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+    <nav id="nav" aria-label="Stránky"><a href="../jak-to-funguje/" aria-current="page">Jak to funguje</a><a href="../ukazka/">Ukázka</a><a href="../kalkulacka/">Kalkulačka</a><a href="../cenik/">Ceník a pilot</a><span class="pill" aria-hidden="true"></span></nav>
+    <a class="btn primary mag" href="../cenik/#pilot">Pilot zdarma</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div></div>
+</header>
+<main>
+<section class="s-cream first">
+  <div class="wrap">
+    <p class="caption reveal">Tendro přečte <span class="k">celou dokumentaci</span> a řekne vám <span class="mark">jít, nebo nejít.</span></p>
+    <div class="ptitle" style="--c:var(--blue)">
+      <h1 class="split" data-auto><span class="n">01.</span> Jak to funguje</h1>
+      <div class="sub">profil · ranní výběr · rozbor</div>
+      <div class="bar"></div>
+      <p class="lead reveal">Tři kroky. Žádný specialista na veřejné zakázky. Nabídku pak podáváte vy, přes nástroj zadavatele.</p>
+    </div>
+    <div class="trio">
+      <div class="card c-white tilt reveal"><span class="idx">1</span><div class="emo" aria-hidden="true">🏢</div><span class="when">5 minut</span><h3 style="margin-top:8px">Popíšete firmu</h3><p>Obor, kraje, roční obrat, reference za posledních pět let a certifikáty. Z toho Tendro pozná, co splníte.</p></div>
+      <div class="card c-lime tilt reveal"><span class="idx">2</span><div class="emo" aria-hidden="true">☕</div><span class="when">každé ráno</span><h3 style="margin-top:8px">Dostanete výběr</h3><p>E-mail se zakázkami seřazenými podle shody. U každé jedna věta proč a kolik dní zbývá.</p></div>
+      <div class="card c-blue tilt reveal"><span class="idx">3</span><div class="emo" aria-hidden="true">🔍</div><span class="when">před podáním</span><h3 style="margin-top:8px">Rozbor a kontrola</h3><p>Kvalifikace bod po bodu s odkazem na stranu, cenová data a seznam všech dokladů.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-navy dark" aria-labelledby="agent-h">
+  <div class="blob" data-speed=".12" style="width:420px;height:420px;background:var(--violet);left:-140px;top:60px"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Rozbor naživo</span><h2 id="agent-h" class="split">Agent čte, vy <span class="acc">rozhodujete.</span></h2></div>
+      <p class="reveal">Takhle vypadá rozbor jedné zakázky. Robot zamává, když na něj kliknete. Zakázka i firma jsou smyšlené.</p>
+    </div>
+    <div class="agent">
+      <div class="win reveal">
+        <div class="win-bar"><i></i><i></i><i></i><span class="t">tendro — rozbor — 80×32</span></div>
+        <div class="term" id="agentRun"></div>
+      </div>
+      <div class="pcard reveal">
+        <header><span>📄 prompt_rozbor.pdf</span><span>1 / 1</span></header>
+        <div class="body">
+          <h3>Prompt pro rozbor dokumentace</h3>
+          <div class="tag">PROMPT · VÝCHOZÍ</div>
+          <p class="ptxt" id="promptTxt">Jsi zkušený nabídkový manažer pro české veřejné zakázky (zákon č. 134/2016 Sb.). V příloze je zadávací dokumentace a profil firmy.
+1) Shrň předmět, předpokládanou hodnotu, lhůtu a hodnoticí kritéria s vahami.
+2) Vypiš všechny požadavky na kvalifikaci a u každého: splňuje / nesplňuje / nevím + odkaz na stranu.
+3) Checklist dokumentů do nabídky.
+4) Rizika (pokuty, termíny, neobvyklé podmínky).
+5) Doporučení jít / nejít / jít, pokud… a jednu větu proč. Nic si nevymýšlej; co chybí, napiš.</p>
+          <button class="btn" type="button" id="copyPrompt">Kopírovat prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-mint" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Před a po</span><h2 id="ba-h" class="split">186 stran, nebo <span class="acc">jedna karta?</span></h2></div>
+      <p class="reveal">Táhněte posuvníkem. Vlevo dokumentace, jak ji dostanete od zadavatele. Vpravo to, co z ní dostanete od Tendra.</p>
+    </div>
+    <div class="ba reveal" id="ba">
+      <div class="side before">
+        <span class="tagx">Bez Tendra · 186 stran</span>
+        <div class="doc" aria-hidden="true">
+          <b>ZADÁVACÍ DOKUMENTACE · str. 14 / 186</b><br>7.1 Základní způsobilost dle § 74 zákona…<br>7.2 Profesní způsobilost dle § 77 odst. 1…<br>7.3 Technická kvalifikace dle § 79 odst. 2 písm. a)…<br>seznam stavebních prací za posledních 5 let…<br>alespoň 2 zakázky v hodnotě nad 3 000 000 Kč…<br>8. Varianty nabídky se nepřipouštějí…<br>9.1 Platební podmínky: splatnost 30 dní…<br>9.2 Pojištění odpovědnosti min. 5 000 000 Kč…<br>10. Prohlídka místa plnění dne…<br>11.1 Hodnocení: cena 80 %, záruka 20 %…<br>11.2 Záruka kratší než 60 měsíců = vyřazení…<br>12. Poddodavatelé, seznam a rozsah plnění…<br>13. Smluvní pokuta 0,2 % denně…<br>14. Vysvětlení zadávací dokumentace…<br>15. Lhůta pro podání nabídek…<br>Příloha č. 1 Krycí list nabídky…<br>Příloha č. 2 Čestné prohlášení…<br>Příloha č. 3 Seznam referencí…<br>Příloha č. 4 Návrh smlouvy o dílo…<br>Příloha č. 5 Výkaz výměr (XLSX)…
+        </div>
+      </div>
+      <div class="side after">
+        <span class="tagx">S Tendrem · 1 karta</span>
+        <div class="sumcard">
+          <span class="fake">✦ smyšlená zakázka</span>
+          <h3>Rekonstrukce tělocvičny ZŠ · 87 %</h3>
+          <ul class="checks">
+            <li><span class="i s-good">✓</span><span>2 reference nad 3 mil. Kč: máte 3 <small>· str. 14</small></span></li>
+            <li><span class="i s-mid">!</span><span>Pojištění 5 mil. Kč, máte 3 mil. Navyšte ho. <small>· str. 31</small></span></li>
+            <li><span class="i s-good">✓</span><span>Záruka 60 měsíců zvládnete <small>· str. 42</small></span></li>
+            <li><span class="i s-good">→</span><span><b>Jděte do toho.</b> Podobné zakázky vyhrály za 91–97 % předpokládané hodnoty.</span></li>
+          </ul>
+        </div>
+      </div>
+      <input type="range" min="0" max="100" value="50" id="baIn" aria-label="Posuvník před a po">
+      <span class="knob" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="s-cream" aria-labelledby="mail-h">
+  <div class="wrap">
+    <div class="mailrow">
+      <div>
+        <span class="eyebrow"><i></i>Každý pracovní den v 7:00</span>
+        <h2 id="mail-h" class="split" style="font-size:clamp(40px,5.6vw,76px);margin-top:14px">Ranní e-mail <span class="acc">místo hledání.</span></h2>
+        <p class="reveal" style="color:var(--muted);font-size:18px;margin-top:18px;max-width:480px">Žádné procházení portálů. Otevřete obálku a máte zakázky seřazené podle shody s vaší firmou. Klikněte na pečeť.</p>
+      </div>
+      <div class="env reveal" id="env" role="button" tabindex="0" aria-label="Otevřít ukázkový ranní e-mail" aria-pressed="false">
+        <div class="back"></div>
+        <div class="letter">
+          <small>7:00 · ranní výběr · smyšlená data</small>
+          <h4>Dobré ráno, máte 3 nové zakázky</h4>
+          <div class="li"><span>Nový web města Vzorovice</span><span class="score s-good">91 %</span></div>
+          <div class="li"><span>Tělocvična ZŠ Příkladov</span><span class="score s-good">87 %</span></div>
+          <div class="li"><span>Oprava komunikací 2027</span><span class="score s-mid">72 %</span></div>
+        </div>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="seal" aria-hidden="true">T</div>
+        <span class="env-hint" id="envHint">klikněte na obálku</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-white" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Upřímné srovnání</span><h2 id="cmp-h" class="split">Co dá stát zdarma a co <span class="acc">přidá Tendro</span></h2></div>
+      <p class="reveal">Portál ZakázkyGOV od MMR umí zakázky vyhledat a jeho AI chatbot shrne dokumentaci. Používejte ho. Tendro začíná tam, kde portál končí: u otázky, jestli to zvládne zrovna vaše firma a za kolik.</p>
+    </div>
+    <div class="tablebox reveal">
+      <table class="compare">
+        <thead><tr><th>Funkce</th><th style="text-align:center">ZakázkyGOV</th><th style="text-align:center">Tendro</th></tr></thead>
+        <tbody>
+          <tr><td>Vyhledání zakázek a podání nabídky</td><td class="c yes">✓</td><td class="c no">použijte portál</td></tr>
+          <tr><td>Obecné shrnutí dokumentace</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Ranní výběr podle profilu a referencí vaší firmy</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+          <tr><td>Kvalifikace bod po bodu: splňujete, nebo ne</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+          <tr><td>Za kolik podobné zakázky vyhrávají (registr smluv, výsledky řízení)</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+          <tr><td>Checklist dokladů a hlídání lhůt</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+          <tr><td>Koncept průvodního dopisu a čestných prohlášení</td><td class="c no">–</td><td class="c yes">Tým</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="s-navy dark" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow"><i></i>Časté otázky</span><h2 id="faq-h" class="split">Na co se firmy <span class="acc">ptají</span></h2></div>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Odkud berete zakázky?</summary><p>Z veřejně dostupných zdrojů: Věstník veřejných zakázek, Národní elektronický nástroj (NEN), profily zadavatelů a evropská databáze TED. Ceny vítězných nabídek dohledáváme v registru smluv a ve výsledcích zadávacích řízení.</p></details>
+      <details class="reveal"><summary>Může se AI splést?</summary><p>Ano. Proto každé tvrzení odkazuje na konkrétní stranu dokumentace. Tendro vám šetří čas a upozorní na rizika, ale rozhodnutí a odpovědnost za nabídku zůstávají na vaší firmě.</p></details>
+      <details class="reveal"><summary>Podáváte nabídku za nás?</summary><p>Ne. Nabídku podáváte vy přes elektronický nástroj zadavatele nebo portál ZakázkyGOV. Tendro připraví podklady a zkontroluje, že nic nechybí.</p></details>
+      <details class="reveal"><summary>Co děláte s údaji o mé firmě?</summary><p>Používáme je jen k vyhodnocení zakázek pro vás. Neprodáváme je, neukazujeme je jiným klientům a na požádání je smažeme.</p></details>
+      <details class="reveal"><summary>Jak dlouho trvá nastavení?</summary><p>Zhruba pět minut na profil firmy. První ranní výběr dostanete následující pracovní den.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<section class="s-next"><div class="wrap">
+  <a class="next" href="../ukazka/" data-key="next"><small>Další: 02 / 04</small><b>Ukázka</b><p>Klikněte si ranní výběr zakázek pro svůj obor.</p><span class="arrow" aria-hidden="true">→</span></a>
+  <div class="pager"><a href="../" data-key="prev" aria-label="Předchozí stránka: Úvod">←</a><span><b>01</b> / 04</span><a href="../ukazka/" aria-label="Další stránka: Ukázka">→</a><a class="home" href="../">Úvod</a></div>
+</div></section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a1640"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#d9ff3f" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tendro</span></a>
+        <p style="margin-top:12px">AI nabídkové oddělení pro malé a střední firmy. Provozovatel: údaje doplníme před spuštěním pilotu. Kontakt: <span class="mono contact"></span> (smyšlená adresa, zatím nefunguje).</p>
+        <p>Tendro není poskytovatelem právních služeb a nepodává nabídky jménem klienta. Za nabídku odpovídá firma.</p>
+      </div>
+      <div>
+        <h4>Zdroje a poznámky</h4>
+        <ol>
+          <li>Ministerstvo pro místní rozvoj: <a href="https://portal-vz.cz" target="_blank" rel="noopener">Výroční zpráva o stavu veřejných zakázek v ČR za rok 2025</a> (1 109 mld. Kč, 15 674 zadaných zakázek).</li>
+          <li>Zákon č. 134/2016 Sb., o zadávání veřejných zakázek (<a href="https://www.zakonyprolidi.cz/cs/2016-134" target="_blank" rel="noopener">zákony pro lidi</a>).</li>
+          <li>Všechny zakázky, firmy, skóre a ceny v ukázkách na tomto webu jsou smyšlené.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">tendro</div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>
